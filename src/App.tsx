@@ -1,56 +1,34 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import ProtectedRoute from "./routes/ProtectedRoute";
 
-import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Servers from "./pages/Servers";
 import ServerDetail from "./pages/ServerDetail";
+import Metrics from "./pages/Metrics";
+import Settings from "./pages/Settings";
+import Signals from "./pages/Signals";
 
 function App() {
-
   return (
-
     <Routes>
-
       {/* ================= PUBLIC ROUTES ================= */}
 
-      <Route
-        path="/login"
-        element={<Login />}
-      />
+      <Route path="/dashboard" element={<Dashboard />} />
 
-      {/* ================= PROTECTED ROUTES ================= */}
+      <Route path="/servers" element={<Servers />} />
 
-      <Route element={<ProtectedRoute />}>
+      <Route path="/servers/:id" element={<ServerDetail />} />
 
-        <Route
-          path="/dashboard"
-          element={<Dashboard />}
-        />
+      <Route path="/metrics" element={<Metrics />} />
 
-        <Route
-          path="/servers"
-          element={<Servers />}
-        />
+      <Route path="/signals" element={<Signals />} />
 
-        <Route
-          path="/servers/:id"
-          element={<ServerDetail />}
-        />
-
-      </Route>
+      <Route path="/settings" element={<Settings />} />
 
       {/* ================= DEFAULT REDIRECT ================= */}
 
-      <Route
-        path="*"
-        element={<Navigate to="/dashboard" replace />}
-      />
-
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
-
   );
-
 }
 
 export default App;

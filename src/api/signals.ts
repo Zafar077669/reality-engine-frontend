@@ -1,23 +1,17 @@
-import { apiClient } from "./client";
-import type { Signal } from "../types/signal";
+import api from "./axios";
+
+export type Signal = {
+  id: number;
+  severity: "low" | "medium" | "high" | "warning" | "critical";
+  metric: string | null;
+  metric_value: number | null;
+  response_time_ms: number | null;
+  error_rate_percent: number;
+  created_at: string;
+  status: "open" | "resolved";
+};
 
 export const fetchSignals = async (): Promise<Signal[]> => {
-  try {
-    const { data } = await apiClient.get("/signals/");
-
-    // Agar backend DRF pagination bilan kelsa (Postmandagi kabi)
-    if (data && data.results && Array.isArray(data.results)) {
-      return data.results;
-    }
-
-    // Agar to'g'ridan-to'g'ri massiv kelsa
-    if (Array.isArray(data)) {
-      return data;
-    }
-
-    return [];
-  } catch (error) {
-    console.error("Signal yuklashda xatolik:", error);
-    return [];
-  }
+  const res = await api.get("/signals/");
+  return res.data;
 };

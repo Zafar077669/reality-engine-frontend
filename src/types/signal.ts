@@ -1,10 +1,13 @@
-export type Severity = 'Low' | 'Medium' | 'High' | 'Critical';
+export type SignalType = "Critical" | "Warning" | "Info";
+export type SignalStatus = "Critical" | "Warning" | "Info" | "Resolved";
 
 export interface Signal {
-  id: number;
-  company: any; // Vaqtincha 'any' qilamiz, xato yo'qolishi uchun
-  response_time_ms: number;
-  error_rate_percent: number;
-  severity: Severity;
-  created_at: string;
+  id: string;
+  timestamp: string;
+  server: string;
+  type: SignalType;
+  message: string;
+  status: SignalStatus;
+  stackTrace?: string;
+  details?: string;
 }

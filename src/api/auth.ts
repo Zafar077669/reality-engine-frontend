@@ -14,8 +14,9 @@ export const loginRequest = async (
   data: LoginPayload
 ): Promise<AuthTokens> => {
   const response = await apiClient.post<AuthTokens>(
-    "/auth/token/",
+    "/api/v1/auth/token/",
     data
   );
+
   return response.data;
 };
